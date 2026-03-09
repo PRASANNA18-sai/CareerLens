@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerLens</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 40px;
+background:rgba(0,0,0,0.25);
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+margin:0;
+padding:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+cursor:pointer;
+font-weight:600;
+}
+
+/* PAGE */
+
+.page{
+display:none;
+padding:60px 8%;
+min-height:80vh;
+}
+
+.active{
+display:block;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:900px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:18px;
+backdrop-filter:blur(15px);
+text-align:center;
+}
+
+/* QUESTION */
+
+.question{
+margin:25px 0;
+font-size:18px;
+}
+
+.options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:15px;
+}
+
+.option{
+padding:12px;
+background:rgba(255,255,255,0.1);
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.option:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.option.selected{
+background:linear-gradient(90deg,#00c6ff,#0072ff);
+}
+
+/* BUTTON */
+
+button{
+margin-top:25px;
+padding:12px 22px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#00c6ff,#0072ff);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* RESULT */
+
+.resultBox{
+margin-top:20px;
+padding:20px;
+background:rgba(0,0,0,0.3);
+border-radius:12px;
+}
+
+/* GUIDE */
+
+.card{
+text-align:left;
+margin-top:25px;
+padding:20px;
+background:rgba(255,255,255,0.05);
+border-radius:12px;
+}
+
+.error{
+color:#ff6b6b;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<h2>CareerLens</h2>
+<ul>
+<li><a onclick="showPage('home')">HOME</a></li>
+<li><a onclick="showPage('test')">CHOOSE CAREER</a></li>
+<li><a onclick="showPage('guide')">CAREER GUIDE</a></li>
+<li><a onclick="showPage('about')">ABOUT</a></li>
+</ul>
+</nav>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+<div class="container">
+<h1>Customized Career Guidance</h1>
+<p>
+CareerLens acts as a digital career mentor. It evaluates your interests, skills, activities, and logical thinking to suggest suitable career paths. Take the assessment and explore your future with clarity.</p>
+
+<button onclick="showPage('test')">Start Career Assessment</button>
+</div>
+</section>
+
+<!-- TEST -->
+
+<section id="test" class="page">
+<div class="container">
+
+<h2>Career Assessment</h2>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="questions"></div>
+<br>
+<button onclick="calculate()">Submit Answers</button>
+
+
+</div>
+</section>
+
+<!-- RESULT -->
+
+<section id="result" class="page">
+<div class="container">
+
+<h2>Your Recommended Career</h2>
+
+<h1 id="career"></h1>
+
+<p id="desc"></p>
+
+<div class="resultBox">
+This suggestion is based on your responses and interests.
+Explore the Career Guidance section to learn more.
+</div>
+
+<button onclick="showPage('guide')">Explore Career Guidance</button>
+
+</div>
+</section>
+
+<!-- CAREER GUIDE -->
+
+<section id="guide" class="page">
+<div class="container">
+
+<h2>Career Guidance</h2>
+
+<div class="card">
+<h3>Technology Careers</h3>
+<p>
+Technology careers involve building software, solving logical problems,
+and creating digital solutions that impact millions of people.
+Examples include Software Developer, AI Engineer, Cyber Security Analyst,
+and Data Scientist.
+</p>
+</div>
+
+<div class="card">
+<h3>Medical Careers</h3>
+<p>
+Medical professionals dedicate their lives to improving human health.
+Doctors, surgeons, and healthcare researchers diagnose illnesses and
+develop treatments that save lives.
+</p>
+</div>
+
+<div class="card">
+<h3>Education Careers</h3>
+<p>
+Teachers and educators shape the future by sharing knowledge and guiding
+students to reach their potential. This field requires patience,
+communication skills, and passion for learning.
+</p>
+</div>
+
+<div class="card">
+<h3>Business & Entrepreneurship</h3>
+<p>
+Business careers involve leadership, strategic thinking, and innovation.
+Entrepreneurs create companies that generate employment and economic
+growth.
+</p>
+</div>
+
+<div class="card">
+<h3>Cultural & Creative Careers</h3>
+<p>
+Creative careers allow individuals to express emotions and ideas through
+art and performance. Examples include dance, music, acting, painting,
+writing, filmmaking, and design.
+</p>
+</div>
+
+<div class="card">
+<h3>Your Journey Starts Here</h3>
+<p>
+Choosing a career is not about finding a single perfect answer.
+It is about discovering your strengths and continuously learning.
+Trust yourself, stay dedicated, and keep improving.
+</p>
+
+<p><b>No matter what path you choose, believe in yourself.
+At the end of the journey, success will be yours.</b></p>
+
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="page">
+<div class="container">
+
+<h2>About This Project</h2>
+
+<p>Career Lens is a customized career guidance web application designed to help students explore suitable career paths based on their interests and preferences. 
+The system uses a structured questionnaire and a rule-based scoring mechanism to analyze user responses and suggest potential career fields such as Technology, 
+Medical, Education, Business, and Creative Arts.
+
+</p>
+
+<p>The idea for this project was inspired by real-world career guidance practices. Psychologists and career counselors often use structured questionnaires and 
+interest-based assessments to understand a student's personality, strengths, and preferences before suggesting career directions. This project attempts to 
+simulate a simplified version of that concept through an interactive web interface.
+</p>
+
+<p>From a technical perspective, the project demonstrates key Front-End Web Development concepts including DOM manipulation, dynamic content rendering, 
+navigation control, layout design, and responsive styling. The questionnaire evaluation uses a rule-based scoring logic that reflects decision-mapping 
+principles inspired by Data Structures and Algorithms.
+</p>
+
+<hr>
+
+<h2>Meet the Developer</h2>
+
+<h3>Prasanna</h3>
+
+<p>
+Motivated B.Tech Computer Science student with strong fundamentals in
+programming, problem-solving, and software development. Passionate about
+learning new technologies and applying them to real-world projects.
+Eager to contribute creativity, technical skills, and teamwork to
+innovative solutions.
+</p>
+
+</div>
+</section>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* QUESTIONS */
+
+const questions = [
+
+{
+q:"If you could spend a day learning something new, what would you choose?",
+a:[
+{text:"Building a robot or coding an app",type:"tech"},
+{text:"Understanding how the human body works",type:"medical"},
+{text:"Teaching younger students something interesting",type:"education"},
+{text:"Learning how businesses grow and make profit",type:"business"}
+]
+},
+
+{
+q:"A friend comes to you with a serious problem. What do you naturally do?",
+a:[
+{text:"Try to find a logical solution",type:"tech"},
+{text:"Think about their health and wellbeing",type:"medical"},
+{text:"Explain things patiently and guide them",type:"education"},
+{text:"Motivate them to take action and improve",type:"business"}
+]
+},
+
+{
+q:"Which achievement would make you most proud?",
+a:[
+{text:"Inventing new technology",type:"tech"},
+{text:"Saving someone’s life",type:"medical"},
+{text:"Seeing your students succeed",type:"education"},
+{text:"Building a successful company",type:"business"}
+]
+},
+
+{
+q:"Which environment excites you the most?",
+a:[
+{text:"Tech lab or innovation center",type:"tech"},
+{text:"Hospital or medical research lab",type:"medical"},
+{text:"Classroom or training environment",type:"education"},
+{text:"Business office or startup hub",type:"business"}
+]
+},
+
+{
+q:"If you had the power to change society, what would you do?",
+a:[
+{text:"Develop technology that simplifies life",type:"tech"},
+{text:"Improve healthcare systems",type:"medical"},
+{text:"Improve education quality",type:"education"},
+{text:"Create businesses that generate jobs",type:"business"}
+]
+},
+
+{
+q:"During group work, which role do you naturally take?",
+a:[
+{text:"The technical problem solver",type:"tech"},
+{text:"The one who cares for everyone's wellbeing",type:"medical"},
+{text:"The one who explains and guides others",type:"education"},
+{text:"The planner and leader",type:"business"}
+]
+},
+
+{
+q:"Which school subject attracts you the most?",
+a:[
+{text:"Mathematics / Computer Science",type:"tech"},
+{text:"Biology",type:"medical"},
+{text:"Social Science / Languages",type:"education"},
+{text:"Economics / Commerce",type:"business"}
+]
+},
+
+{
+q:"Which cultural activity do you enjoy the most?",
+a:[
+{text:"Dance or performing on stage",type:"creative"},
+{text:"Singing or playing musical instruments",type:"creative"},
+{text:"Drawing, painting, or designing",type:"creative"},
+{text:"Writing stories, poems, or scripts",type:"creative"}
+]
+},
+
+{
+q:"If you had free time, what would you most likely do?",
+a:[
+{text:"Solve puzzles or learn new technology",type:"tech"},
+{text:"Read about health or fitness",type:"medical"},
+{text:"Help someone understand a concept",type:"education"},
+{text:"Watch business or startup-related content",type:"business"}
+]
+},
+
+{
+q:"Imagine you are given ₹1 lakh to start something. What would you do?",
+a:[
+{text:"Build a tech product or app",type:"tech"},
+{text:"Start a health or fitness service",type:"medical"},
+{text:"Start a small learning center or tutoring",type:"education"},
+{text:"Start a small business or startup",type:"business"}
+]
+},
+
+{
+q:"If you could attend one workshop, which would you choose?",
+a:[
+{text:"Artificial Intelligence & Robotics",type:"tech"},
+{text:"Medical Science & Human Anatomy",type:"medical"},
+{text:"Teaching Skills & Public Speaking",type:"education"},
+{text:"Entrepreneurship & Startup Building",type:"business"}
+]
+},
+
+{
+q:"Which compliment would make you happiest?",
+a:[
+{text:"You are very innovative.",type:"tech"},
+{text:"You care about people's health.",type:"medical"},
+{text:"You explain things so clearly.",type:"education"},
+{text:"You are a great leader and strategist.",type:"business"}
+]
+}
+
+];
+
+let answers = new Array(questions.length).fill(null);
+const container=document.getElementById("questions");
+
+questions.forEach((q,i)=>{
+
+let html=`<div class="question">${i+1}. ${q.q}</div><div class="options">`;
+
+q.a.forEach((opt,j)=>{
+html+=`<div class="option" onclick="selectOption(${i},${j},this)">
+${opt.text}
+</div>`;
+});
+
+html+=`</div>`;
+
+container.innerHTML+=html;
+
+});
+
+function selectOption(qIndex,aIndex,el){
+
+answers[qIndex]=questions[qIndex].a[aIndex].type;
+
+el.parentElement.querySelectorAll(".option").forEach(o=>o.classList.remove("selected"));
+
+el.classList.add("selected");
+
+}
+
+function calculate(){
+if(answers.includes(null)){
+alert("Please answer all questions before submitting.");
+return;
+
+}
+
+let scores={tech:0,medical:0,education:0,business:0,creative:0};
+
+answers.forEach(a=>scores[a]++);
+
+let best=Object.keys(scores).reduce((a,b)=>scores[a]>scores[b]?a:b);
+
+let career="",desc="";
+
+if(best==="tech"){career="Technology Career";desc="You show strong interest in technology, innovation, and logical thinking.";}
+if(best==="medical"){career="Medical Career";desc="You show interest in health sciences and helping people medically.";}
+if(best==="education"){career="Education Career";desc="You enjoy guiding and explaining concepts to others.";}
+if(best==="business"){career="Business / Entrepreneurship";desc="You have leadership and strategic thinking abilities.";}
+if(best==="creative"){career="Creative / Cultural Career";desc="You show strong artistic and creative interests.";}
+
+document.getElementById("career").innerText=career;
+document.getElementById("desc").innerText=desc;
+
+showPage("result");
+
+}
+
+</script>
+
+</body>
+</html>
